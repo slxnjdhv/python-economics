@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2.1 · Variables, Data Types, Operators & Collections | Python for Economics</title>
+<meta name="description" content="Interactive lesson for BS Economics students: Python variables, data types, operators, input/output, lists, tuples, sets and dictionaries, with economics examples and live Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><span class="logo">py</span> Python for Economics</a>
+    <span class="spacer"></span>
+    <button class="btn small" id="projector" title="Bigger text for the classroom projector">Projector mode</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="layout">
+<nav class="sidenav" aria-label="Lesson sections">
+  <div class="navhead">Unit 2.1</div>
+  <ol id="toc">
+    <li><a href="#variables">1 · Variables</a></li>
+    <li><a href="#types">2 · Data types</a></li>
+    <li><a href="#operators">3 · Operators</a></li>
+    <li><a href="#io">4 · Input &amp; output</a></li>
+    <li><a href="#lists">5 · Lists</a></li>
+    <li><a href="#tuples">6 · Tuples</a></li>
+    <li><a href="#sets">7 · Sets</a></li>
+    <li><a href="#dicts">8 · Dictionaries</a></li>
+    <li><a href="#choose">9 · Which collection?</a></li>
+    <li><a href="#lab">10 · Economics lab</a></li>
+    <li><a href="#mistakes">11 · Bug hunt</a></li>
+    <li><a href="#quiz">12 · Quiz &amp; exercises</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<div class="hero">
+  <div class="eyebrow">Unit 2.1 · BS Economics</div>
+  <h1>Variables, Data Types &amp; Collections</h1>
+  <p>How Python stores prices, quantities, GDP and inflation, and how it calculates with them. Every idea comes with an animation you can play with and real Python you can run, right here in the browser.</p>
+  <div class="chips"><span class="chip">Variables</span><span class="chip">int · float · str · bool</span><span class="chip">Operators</span><span class="chip">input() / print()</span><span class="chip">list · tuple · set · dict</span><span class="chip">Elasticity · CPI · Budgets</span></div>
+  <div class="hero-code">price = 250
+quantity = 40
+revenue = price * quantity
+gdp = [314.6, 348.3, 374.9]
+growth = (b - a) / a * 100
+partners = {"China", "UAE"}
+country = {"gdp": 374.9}</div>
+</div>
+
+<div class="callout key reveal"><strong>How to use this page</strong>
+Orange <b>Interactive</b> boxes are animations: click, drag sliders, press buttons. Dark boxes with <b>▶ Run</b> run <em>real Python</em>: change the code and run it again (Ctrl+Enter). Nothing you type is saved or sent anywhere. Economic figures are rounded illustrations for practice, not official statistics.</div>
+
+<!-- ======================= 1 VARIABLES ======================= -->
+<section class="lesson reveal" id="variables">
+  <div class="eyebrow">Section 1</div>
+  <h2>Variables: labelled boxes for data</h2>
+  <p class="lead">A <b>variable</b> is a name that points to a value stored in memory. Think of a labelled box: the label is the name (<code>price</code>), the contents are the value (<code>250</code>).</p>
+  <p>You create a variable with <code>=</code>, the <b>assignment operator</b>. The name goes on the left, the value on the right. There is no separate "declare" step: assigning creates the variable.</p>
+<pre class="code">price = 250            # price of a good in rupees
+quantity = 40          # units sold
+revenue = price * quantity
+print(revenue)         # 10000</pre>
+
+  <div class="callout warn"><strong>= is not "equals"</strong>
+In maths, <code>x = x + 1</code> is impossible. In Python it means: <i>take the current value of x, add 1, store the result back in x</i>. Read <code>=</code> as "becomes" or "gets".</div>
+
+  <div class="widget" id="w-memory">
+    <div class="widget-title"><span class="tag">Interactive</span> Watch memory change, line by line</div>
+    <p class="widget-sub">Press <b>Next line</b> to run the program one step at a time. Watch the boxes, and read the note under the code.</p>
+    <div class="codeline-log" id="mem-code"></div>
+    <div class="btn-row">
+      <button class="btn" id="mem-back">◀ Back</button>
+      <button class="btn primary" id="mem-next">Next line ▶</button>
+      <button class="btn" id="mem-reset">Restart</button>
+    </div>
+    <div class="story-note" id="mem-note">Press <b>Next line</b> to begin.</div>
+    <div class="memory" id="mem-boxes"></div>
+    <h3 style="margin-top:1.2rem;font-size:1rem">Your turn: type your own line</h3>
+    <div class="btn-row">
+      <input class="input mono" id="mem-input" style="flex:1;min-width:220px" placeholder="e.g. tax_rate = 0.17   or   price = price * 1.1">
+      <button class="btn primary" id="mem-run">Run line</button>
+    </div>
+    <div id="mem-msg"></div>
+  </div>
+
+  <h3>Assigning several variables at once</h3>
+<pre class="code"># several variables in one line
+supply, demand, price = 500, 450, 120
+
+# the same value to several names
+x = y = z = 0
+
+# swap two values without a helper variable
+old_price, new_price = 100, 120
+old_price, new_price = new_price, old_price
+print(old_price, new_price)    # 120 100</pre>
+
+  <h3>Rules for naming variables</h3>
+  <ul>
+    <li>Letters, digits and underscore <code>_</code> only. No spaces, no <code>-</code>, <code>%</code> or <code>$</code>.</li>
+    <li>Must start with a letter or <code>_</code>, never a digit: <code>gdp2024</code> ✓, <code>2024gdp</code> ✗.</li>
+    <li>Cannot be a Python keyword such as <code>if</code>, <code>for</code>, <code>class</code>, <code>True</code>, <code>None</code>.</li>
+    <li>Case-sensitive: <code>GDP</code>, <code>gdp</code> and <code>Gdp</code> are three different variables.</li>
+    <li>Style (PEP 8): lowercase words joined by underscores, e.g. <code>real_gdp</code>, <code>marginal_cost</code>. Constants in capitals: <code>TAX_RATE = 0.17</code>.</li>
+  </ul>
+
+  <div class="widget" id="w-names">
+    <div class="widget-title"><span class="tag">Interactive</span> Variable name checker</div>
+    <p class="widget-sub">Type a name and Python's verdict appears instantly. Try <code>interest rate</code>, <code>2024gdp</code>, <code>class</code>, <code>RealGDP</code>, <code>real_gdp</code>.</p>
+    <input class="input mono" id="name-input" value="real_gdp" style="width:100%">
+    <div id="name-verdict"></div>
+  </div>
+
+  <h3>Dynamic typing</h3>
+  <p>Python works out the type from the value, and the same name can later hold a different type. Convenient, but keep each variable to one kind of value to avoid confusion.</p>
+
+  <div data-py data-title="variables.py"><textarea>
+# Change the numbers and press Run
+price = 250
+quantity = 40
+revenue = price * quantity
+print("Revenue:", revenue)
+
+price = 300          # price changes...
+print("New price:", price)
+print("Revenue is still:", revenue)   # ...but revenue was calculated earlier!
+</textarea></div>
+</section>
+
+<!-- ======================= 2 DATA TYPES ======================= -->
+<section class="lesson reveal" id="types">
+  <div class="eyebrow">Section 2</div>
+  <h2>Data types: what kind of value is it?</h2>
+  <p class="lead">Every value has a <b>type</b>. The type decides what you can do with it: you can multiply two prices, but not two country names.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Type</th><th>Meaning</th><th>Examples</th><th>In economics</th></tr>
+    <tr><td><span class="tchip t-int">int</span></td><td>Whole number</td><td><code>40</code>, <code>-3</code>, <code>2024</code></td><td>Units sold, year, number of firms</td></tr>
+    <tr><td><span class="tchip t-float">float</span></td><td>Decimal number</td><td><code>3.75</code>, <code>0.05</code>, <code>1.2e6</code></td><td>Price, interest rate, GDP</td></tr>
+    <tr><td><span class="tchip t-str">str</span></td><td>Text, in quotes</td><td><code>"Lahore"</code>, <code>'PKR'</code></td><td>Country, sector, currency code</td></tr>
+    <tr><td><span class="tchip t-bool">bool</span></td><td>True or False</td><td><code>True</code>, <code>False</code></td><td>In recession? Market clears?</td></tr>
+    <tr><td><span class="tchip t-NoneType">NoneType</span></td><td>No value</td><td><code>None</code></td><td>Missing data point</td></tr>
+  </table></div>
+
+  <div class="widget" id="w-sorter">
+    <div class="widget-title"><span class="tag">Interactive</span> Type sorting game</div>
+    <p class="widget-sub">Which type is each value? Click the right bin. Watch out for numbers inside quotes!</p>
+    <div class="sorter-value" id="sort-val">2024</div>
+    <div class="bins" id="sort-bins"></div>
+    <div id="sort-msg"></div>
+    <div class="btn-row"><span id="sort-score" class="mono"></span><button class="btn small" id="sort-restart">Restart game</button></div>
+  </div>
+
+  <h3>int and float</h3>
+  <p>Integers have no decimal point; floats do. Underscores make big numbers readable: <code>241_499_431</code>. Scientific notation: <code>3.5e9</code> = 3.5 × 10<sup>9</sup>.</p>
+  <div class="callout warn"><strong>Floats are approximate</strong>
+Computers store decimals in binary, so <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code>. Use <code>round(x, 2)</code> when you display money.</div>
+
+  <h3>str (strings)</h3>
+<pre class="code">country = "Pakistan"
+print(country + " uses PKR")   # joining: Pakistan uses PKR
+print(country.upper())         # PAKISTAN
+print(len(country))            # 8
+print(country[0])              # P   (counting starts at 0)
+print(country[0:3])            # Pak (positions 0, 1, 2)</pre>
+  <p><code>"100"</code> in quotes is <b>text</b>. <code>"100" + "50"</code> gives <code>"10050"</code>, not <code>150</code>.</p>
+
+  <h3>bool and None</h3>
+  <p>Comparisons produce Booleans: <code>supply &gt; demand</code> is <code>True</code> or <code>False</code>. <code>None</code> marks a value that is missing, such as data not yet published.</p>
+
+  <h3>Type conversion (casting)</h3>
+  <p>Data typed by a user or read from a file arrives as <b>text</b>. Convert it before calculating.</p>
+  <div class="widget" id="w-convert">
+    <div class="widget-title"><span class="tag">Interactive</span> Conversion explorer</div>
+    <p class="widget-sub">Pick a function and a value (type it as Python would, with quotes for text). See the result, or the error Python would raise.</p>
+    <div class="btn-row">
+      <select class="input mono" id="conv-fn"><option>int</option><option selected>float</option><option>str</option><option>bool</option><option>type</option></select>
+      <span class="mono">(</span><input class="input mono" id="conv-val" value='"250"' style="width:11rem"><span class="mono">)</span>
+    </div>
+    <div class="btn-row" id="conv-presets"></div>
+    <div class="result-line" id="conv-out"></div>
+  </div>
+
+  <div data-py data-title="types.py"><textarea>
+price_text = "250"           # text, e.g. read from a form
+price = float(price_text)    # now a number
+with_tax = price * 1.17      # add 17% sales tax
+
+print(type(price_text), type(price))
+print("Price with tax:", with_tax)
+print(int(9.8))              # int() cuts off the decimal, it does not round
+print(round(9.8))            # round() rounds
+</textarea></div>
+</section>
+
+<!-- ======================= 3 OPERATORS ======================= -->
+<section class="lesson reveal" id="operators">
+  <div class="eyebrow">Section 3</div>
+  <h2>Operators: calculating, comparing, combining</h2>
+  <p class="lead">Operators are symbols that act on values. In <code>price * quantity</code>, <code>*</code> is the operator and <code>price</code>, <code>quantity</code> are the operands.</p>
+
+  <h3>3.1 Arithmetic operators</h3>
+  <div class="widget" id="w-arith">
+    <div class="widget-title"><span class="tag">Interactive</span> Arithmetic playground</div>
+    <p class="widget-sub">Change <code>a</code> and <code>b</code>. Example: 130 days split into weeks of 7 days.</p>
+    <div class="btn-row">
+      <label class="mono">a = <input class="input mono" id="ar-a" value="130" style="width:7rem"></label>
+      <label class="mono">b = <input class="input mono" id="ar-b" value="7" style="width:7rem"></label>
+    </div>
+    <div class="tbl-wrap"><table class="tbl" id="ar-table"></table></div>
+  </div>
+
+  <div class="callout econ"><strong>Economics formulas in Python</strong>
+Profit: <code>profit = revenue - total_cost</code><br>
+Growth rate (%): <code>growth = (gdp_2024 - gdp_2023) / gdp_2023 * 100</code><br>
+Compound interest: <code>amount = principal * (1 + rate) ** years</code></div>
+
+  <h3>3.2 Order of operations (precedence)</h3>
+  <p>Python follows BODMAS/PEMDAS: <b>brackets → <code>**</code> → unary minus → <code>* / // %</code> → <code>+ -</code> → comparisons → <code>not</code> → <code>and</code> → <code>or</code></b>.</p>
+  <div class="widget" id="w-steps">
+    <div class="widget-title"><span class="tag">Interactive</span> Step-by-step evaluator</div>
+    <p class="widget-sub">Pick an expression (or write your own) and press <b>Step</b> to see the exact order in which Python calculates it.</p>
+    <div class="btn-row" id="st-presets"></div>
+    <div class="btn-row">
+      <input class="input mono" id="st-input" style="flex:1;min-width:260px">
+      <button class="btn" id="st-load">Load</button>
+    </div>
+    <div class="step-expr" id="st-expr"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="st-step">Step ▶</button>
+      <button class="btn" id="st-play">Play all</button>
+      <button class="btn" id="st-reset">Reset</button>
+    </div>
+    <ol class="step-list" id="st-list"></ol>
+    <div class="mono" id="st-vars" style="font-size:.8rem;color:var(--muted)"></div>
+  </div>
+
+  <h3>3.3 Comparison and logical operators</h3>
+  <div class="two-col">
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Op</th><th>Meaning</th></tr>
+      <tr><td><code>==</code></td><td>equal to</td></tr>
+      <tr><td><code>!=</code></td><td>not equal to</td></tr>
+      <tr><td><code>&gt;</code> <code>&lt;</code></td><td>greater / less than</td></tr>
+      <tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>greater / less than or equal</td></tr>
+    </table></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Op</th><th>True when…</th></tr>
+      <tr><td><code>and</code></td><td>both sides are True</td></tr>
+      <tr><td><code>or</code></td><td>at least one side is True</td></tr>
+      <tr><td><code>not</code></td><td>the condition is False</td></tr>
+    </table></div>
+  </div>
+  <div class="callout warn"><strong>= versus ==</strong><code>=</code> stores a value. <code>==</code> asks a question ("are these equal?") and answers True or False.</div>
+
+  <div class="widget" id="w-macro">
+    <div class="widget-title"><span class="tag">Interactive</span> Macroeconomic warning lights</div>
+    <p class="widget-sub">Move the sliders. Each comparison is re-evaluated live, and the logical operators combine them into warnings.</p>
+    <label class="slider">GDP growth (%) <input type="range" id="mc-g" min="-6" max="8" step="0.1" value="-0.5"><output id="mc-g-o"></output></label>
+    <label class="slider">Unemployment (%) <input type="range" id="mc-u" min="2" max="16" step="0.1" value="9.2"><output id="mc-u-o"></output></label>
+    <label class="slider">Inflation (%) <input type="range" id="mc-i" min="-2" max="35" step="0.1" value="12.6"><output id="mc-i-o"></output></label>
+    <div class="bool-board" id="mc-board"></div>
+    <div class="signal">
+      <div class="lamp" id="mc-l1"><b>Recession warning</b><span class="mono">growth &lt; 0 and unemployment &gt; 8</span></div>
+      <div class="lamp" id="mc-l2"><b>Stagflation</b><span class="mono">growth &lt; 1 and inflation &gt; 10</span></div>
+      <div class="lamp" id="mc-l3"><b>Policy alert</b><span class="mono">inflation &gt; 20 or growth &lt; -3</span></div>
+    </div>
+  </div>
+
+  <h3>3.4 Assignment operators</h3>
+  <p>Shortcuts that update a variable using its own value: <code>x += 5</code> means <code>x = x + 5</code>. The same works for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>**=</code>.</p>
+  <div class="widget" id="w-savings">
+    <div class="widget-title"><span class="tag">Interactive</span> A savings account</div>
+    <p class="widget-sub">Each button runs one line of Python on <code>savings</code>.</p>
+    <div class="two-col">
+      <div>
+        <div class="mono" style="color:var(--muted)">savings =</div>
+        <div class="big-num" id="sv-val">10000</div>
+        <span class="tchip t-int" id="sv-type">int</span>
+        <div class="btn-row" style="margin-top:1rem">
+          <button class="btn" data-sv="+= 2500">savings += 2500 <small>(deposit)</small></button>
+          <button class="btn" data-sv="-= 1000">savings -= 1000 <small>(withdraw)</small></button>
+          <button class="btn" data-sv="*= 1.01">savings *= 1.01 <small>(1% return)</small></button>
+          <button class="btn" data-sv="//= 2">savings //= 2 <small>(split in half)</small></button>
+          <button class="btn small" id="sv-reset">Reset</button>
+        </div>
+      </div>
+      <div class="codeline-log" id="sv-log" style="max-height:230px;overflow:auto"></div>
+    </div>
+  </div>
+
+  <h3>3.5 Membership and identity</h3>
+  <p><code>in</code> / <code>not in</code> test whether a value is inside a string or collection: <code>"Nepal" in saarc</code>. <code>is</code> / <code>is not</code> test whether two names point to the <i>same object</i>; use them mainly as <code>x is None</code>.</p>
+
+  <div data-py data-title="operators.py"><textarea>
+gdp_2023 = 340.6
+gdp_2024 = 374.9
+growth = (gdp_2024 - gdp_2023) / gdp_2023 * 100
+print("GDP growth (%):", round(growth, 2))
+
+principal, rate, years = 1000, 0.10, 3
+amount = principal * (1 + rate) ** years
+print("After 3 years:", round(amount, 2))
+
+unemployment = 9.2
+print("Recession warning:", growth < 0 and unemployment > 8)
+
+saarc = ["Pakistan", "India", "Bangladesh", "Sri Lanka", "Nepal"]
+print("China in SAARC?", "China" in saarc)
+</textarea></div>
+</section>
+
+<!-- ======================= 4 INPUT / OUTPUT ======================= -->
+<section class="lesson reveal" id="io">
+  <div class="eyebrow">Section 4</div>
+  <h2>Input and output</h2>
+  <p class="lead">Programs take data <b>in</b>, process it, and show results <b>out</b>. <code>input()</code> reads from the keyboard; <code>print()</code> writes to the screen.</p>
+
+  <h3>print()</h3>
+<pre class="code">print("GDP (USD bn):", 374.9)                 # items separated by a space
+print("Pakistan", "India", sep=" | ")         # choose the separator
+print("Loading", end="...")                   # choose the line ending
+print("Year\tGDP\n2024\t374.9")               # \t = tab, \n = new line</pre>
+
+  <h3>input() always returns text</h3>
+  <div class="widget" id="w-term">
+    <div class="widget-title"><span class="tag">Interactive</span> Run a program in the terminal</div>
+    <p class="widget-sub">A simple-interest calculator. Type an answer at each prompt and press Enter. Then tick "forget float()" and run it again to see the most common beginner bug.</p>
+    <div class="two-col">
+<pre class="code" id="term-code"></pre>
+      <div>
+        <div class="terminal" id="term"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="term-run">▶ Run program</button>
+          <label style="font-size:.88rem"><input type="checkbox" id="term-bug"> forget <code>float()</code></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Formatted output with f-strings</h3>
+  <p>Put <code>f</code> before the quotes; anything inside <code>{ }</code> is calculated and inserted. Format codes go after a colon: <code>{revenue:,.2f}</code>.</p>
+  <div class="widget" id="w-fmt">
+    <div class="widget-title"><span class="tag">Interactive</span> Format code playground</div>
+    <p class="widget-sub">Choose a value and a format code. Spaces are shown as · so you can see alignment.</p>
+    <div class="btn-row">
+      <label>value <input class="input mono" id="fmt-val" value="1234567.891" style="width:10rem"></label>
+      <label>format code <input class="input mono" id="fmt-spec" value=",.2f" style="width:7rem"></label>
+    </div>
+    <div class="btn-row" id="fmt-presets"></div>
+    <div class="mono" style="margin:.4rem 0;color:var(--muted)" id="fmt-code"></div>
+    <div class="fmt-out" id="fmt-out"></div>
+    <div id="fmt-explain" style="font-size:.9rem;color:var(--muted);margin-top:.4rem"></div>
+  </div>
+
+  <div data-py data-title="interest.py" data-inputs="50000 | 12 | 3"><textarea>
+# Simple interest: SI = P × R × T / 100
+principal = float(input("Principal amount (Rs): "))
+rate = float(input("Annual interest rate (%): "))
+years = int(input("Number of years: "))
+
+interest = principal * rate * years / 100
+total = principal + interest
+
+print(f"Simple interest: Rs {interest:,.2f}")
+print(f"Total amount:    Rs {total:,.2f}")
+</textarea></div>
+  <p style="font-size:.9rem;color:var(--muted)">The <b>Inputs</b> box feeds values to <code>input()</code>, one per call, separated by <code>|</code>.</p>
+</section>
+
+<!-- ======================= 5 LISTS ======================= -->
+<section class="lesson reveal" id="lists">
+  <div class="eyebrow">Section 5 · Collections</div>
+  <h2>Lists: ordered and changeable</h2>
+  <p class="lead">Economic data comes in groups: twelve months of inflation, GDP for ten years. A <b>list</b> holds many values in order, inside square brackets <code>[ ]</code>.</p>
+<pre class="code">inflation = [29.4, 28.3, 27.4, 31.4, 26.8, 24.0]   # monthly CPI inflation, %</pre>
+  <p>Each item has a position, the <b>index</b>. Counting starts at <b>0</b>. Negative indexes count from the end: <code>-1</code> is the last item.</p>
+
+  <div class="widget" id="w-list">
+    <div class="widget-title"><span class="tag">Interactive</span> List explorer: indexing, slicing, methods</div>
+    <p class="widget-sub">Click a bar to index it. Set start / stop / step to slice. Use the buttons to change the list and watch the bars move.</p>
+    <svg class="chart" id="ls-chart" viewBox="0 0 760 300" role="img" aria-label="Bar chart of the list values"></svg>
+    <div class="result-line" id="ls-result">Click a bar…</div>
+    <div class="btn-row">
+      <span class="mono">inflation[</span><input class="input mono" id="ls-start" style="width:3.5rem" placeholder="start"><span class="mono">:</span><input class="input mono" id="ls-stop" style="width:3.5rem" placeholder="stop"><span class="mono">:</span><input class="input mono" id="ls-step" style="width:3.5rem" placeholder="step"><span class="mono">]</span>
+      <button class="btn" data-slice="1:4:">[1:4]</button>
+      <button class="btn" data-slice=":3:">[:3]</button>
+      <button class="btn" data-slice="-3::">[-3:]</button>
+      <button class="btn" data-slice="::2">[::2]</button>
+      <button class="btn" data-slice="::-1">[::-1]</button>
+    </div>
+    <div class="btn-row">
+      <input class="input mono" id="ls-val" value="22.5" style="width:5rem">
+      <button class="btn" id="ls-append">.append(x)</button>
+      <button class="btn" id="ls-insert">.insert(0, x)</button>
+      <button class="btn" id="ls-remove">.remove(x)</button>
+      <button class="btn" id="ls-pop">.pop()</button>
+      <button class="btn" id="ls-sort">.sort()</button>
+      <button class="btn" id="ls-rev">.reverse()</button>
+      <button class="btn small" id="ls-reset">Reset</button>
+    </div>
+    <div class="stats" id="ls-stats"></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Method / function</th><th>What it does</th></tr>
+    <tr><td><code>append(x)</code></td><td>adds x at the end</td></tr>
+    <tr><td><code>insert(i, x)</code></td><td>inserts x at position i</td></tr>
+    <tr><td><code>remove(x)</code> / <code>pop(i)</code></td><td>removes the first x / removes and returns item i (last if no i)</td></tr>
+    <tr><td><code>sort()</code> / <code>sorted(lst)</code></td><td>sorts in place / returns a new sorted list</td></tr>
+    <tr><td><code>len()</code>, <code>sum()</code>, <code>min()</code>, <code>max()</code></td><td>count, total, smallest, largest</td></tr>
+    <tr><td><code>count(x)</code>, <code>index(x)</code></td><td>how many times x appears / position of x</td></tr>
+  </table></div>
+
+  <div class="callout econ"><strong>A small table as a list of lists</strong>
+<code>data = [[2022, 6.2, 12.2], [2023, -0.2, 29.2], [2024, 2.5, 12.6]]</code> — each row is [year, growth %, inflation %]. <code>data[1][2]</code> is row 1, column 2 → <code>29.2</code>.</div>
+
+  <div data-py data-title="lists.py"><textarea>
+incomes = [25_000, 40_000, 32_000, 120_000, 28_000]   # monthly household incomes, Rs
+
+print("Households:", len(incomes))
+print("Total:", sum(incomes))
+print("Lowest and highest:", min(incomes), max(incomes))
+mean_income = sum(incomes) / len(incomes)
+print("Mean income:", mean_income)
+
+ranked = sorted(incomes)
+median_income = ranked[len(ranked) // 2]       # middle value of 5 items
+print("Median income:", median_income)
+print("Mean > median? (a sign of inequality):", mean_income > median_income)
+</textarea></div>
+</section>
+
+<!-- ======================= 6 TUPLES ======================= -->
+<section class="lesson reveal" id="tuples">
+  <div class="eyebrow">Section 6 · Collections</div>
+  <h2>Tuples: ordered but fixed</h2>
+  <p class="lead">A <b>tuple</b> is like a list that cannot be changed (it is <i>immutable</i>). Write it with round brackets <code>( )</code>. Use it for values that belong together and must not change, such as a market equilibrium <code>(price, quantity)</code>.</p>
+<pre class="code">equilibrium = (120, 450)       # (price, quantity)
+print(equilibrium[0])           # 120 — indexing works like a list
+price, quantity = equilibrium   # unpacking into two variables
+equilibrium[0] = 130            # TypeError: tuples cannot be changed</pre>
+
+  <div class="widget" id="w-tuple">
+    <div class="widget-title"><span class="tag">Interactive</span> Supply, demand and an equilibrium tuple</div>
+    <p class="widget-sub">Shift demand or supply with the sliders. Python cannot edit the old tuple, so it builds a <b>new</b> one each time. Then try to change it in place.</p>
+    <div class="two-col">
+      <svg class="chart" id="tp-chart" viewBox="0 0 400 300" role="img" aria-label="Supply and demand diagram"></svg>
+      <div>
+        <label class="slider">Demand intercept a <input type="range" id="tp-a" min="600" max="1400" step="10" value="1000"><output id="tp-a-o"></output></label>
+        <label class="slider">Supply intercept c <input type="range" id="tp-c" min="-200" max="400" step="10" value="100"><output id="tp-c-o"></output></label>
+<pre class="code" id="tp-code" style="font-size:.78rem"></pre>
+        <div class="btn-row"><button class="btn warm" id="tp-mutate">Try: equilibrium[0] = 50</button></div>
+        <div id="tp-msg"></div>
+      </div>
+    </div>
+  </div>
+  <p>A tuple with one item needs a comma: <code>(5,)</code>. Why use tuples at all? They protect data from accidental change, they are slightly faster, and they can be dictionary keys (lists cannot).</p>
+
+  <div data-py data-title="tuples.py"><textarea>
+# Demand: Qd = a - b*P     Supply: Qs = c + d*P
+a, b = 1000, 5
+c, d = 100, 4
+
+p_star = (a - c) / (b + d)
+q_star = a - b * p_star
+equilibrium = (p_star, q_star)
+
+price, quantity = equilibrium          # unpacking
+print(f"Equilibrium price: {price:.2f}")
+print(f"Equilibrium quantity: {quantity:.0f}")
+print("Total expenditure:", round(price * quantity, 2))
+</textarea></div>
+</section>
+
+<!-- ======================= 7 SETS ======================= -->
+<section class="lesson reveal" id="sets">
+  <div class="eyebrow">Section 7 · Collections</div>
+  <h2>Sets: unique items, no order</h2>
+  <p class="lead">A <b>set</b> keeps only unique items, in curly brackets <code>{ }</code>. Duplicates disappear automatically, and items have no index. Sets are perfect for questions like "which countries do we both export to <i>and</i> import from?"</p>
+
+  <div class="widget" id="w-dedupe">
+    <div class="widget-title"><span class="tag">Interactive</span> Duplicates vanish</div>
+    <p class="widget-sub">A customs clerk recorded the destination of every shipment. How many <i>different</i> countries did we export to?</p>
+    <div class="result-line" id="dd-list"></div>
+    <div class="btn-row"><button class="btn primary" id="dd-go">Convert with set()</button><button class="btn small" id="dd-reset">Reset</button></div>
+    <div class="result-line" id="dd-set" style="min-height:2.4rem"></div>
+  </div>
+
+  <div class="widget" id="w-venn">
+    <div class="widget-title"><span class="tag">Interactive</span> Set operations on trading partners</div>
+    <p class="widget-sub">Click an operation. The matching part of the diagram lights up and the Python result appears.</p>
+    <div class="venn-wrap">
+      <svg class="chart" id="venn" viewBox="0 0 520 330" role="img" aria-label="Venn diagram of export and import partners"></svg>
+      <div>
+        <div class="btn-row" id="venn-ops"></div>
+        <pre class="code" id="venn-code" style="font-size:.8rem"></pre>
+        <div class="btn-row">
+          <input class="input mono" id="venn-in" value="China" style="width:9rem">
+          <button class="btn" id="venn-test">in exports?</button>
+        </div>
+        <div id="venn-msg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn"><strong>Empty set</strong><code>{}</code> makes an empty <i>dictionary</i>. For an empty set write <code>set()</code>.</div>
+
+  <div data-py data-title="sets.py"><textarea>
+exports = {"USA", "China", "UK", "Germany", "UAE"}
+imports = {"China", "UAE", "Saudi Arabia", "Japan"}
+
+print("All partners:", exports | imports)
+print("Both ways:", exports & imports)
+print("Export only:", exports - imports)
+print("Number of partners:", len(exports | imports))
+
+sectors = ["Textile", "IT", "Textile", "Agriculture", "IT"]
+print("Unique sectors:", set(sectors))
+</textarea></div>
+</section>
+
+<!-- ======================= 8 DICTIONARIES ======================= -->
+<section class="lesson reveal" id="dicts">
+  <div class="eyebrow">Section 8 · Collections</div>
+  <h2>Dictionaries: look up by name</h2>
+  <p class="lead">A <b>dictionary</b> stores <b>key: value</b> pairs. You find a value by its key, just as you find a word in a real dictionary. Keys are unique; values can be anything.</p>
+<pre class="code">country = {"name": "Pakistan", "currency": "PKR", "gdp_usd_bn": 374.9}
+print(country["currency"])          # PKR
+print(country.get("inflation"))     # None — get() avoids an error
+country["inflation"] = 12.6         # add a new pair
+country["gdp_usd_bn"] = 380.0       # change a value
+del country["currency"]             # remove a pair</pre>
+
+  <div class="widget" id="w-dict">
+    <div class="widget-title"><span class="tag">Interactive</span> Country profile dictionary</div>
+    <p class="widget-sub">Look up keys with <code>[ ]</code> and with <code>.get()</code>, and add or update pairs. Try a key that does not exist.</p>
+    <div class="two-col">
+      <div class="dict-view" id="dc-view"></div>
+      <div>
+        <div class="btn-row">
+          <input class="input mono" id="dc-key" value="currency" style="width:10rem" list="dc-keys">
+          <datalist id="dc-keys"></datalist>
+          <button class="btn" id="dc-brk">country[key]</button>
+          <button class="btn" id="dc-get">country.get(key)</button>
+        </div>
+        <div class="btn-row">
+          <input class="input mono" id="dc-nk" value="inflation" style="width:7.5rem">
+          <input class="input mono" id="dc-nv" value="12.6" style="width:6rem">
+          <button class="btn" id="dc-set">country[key] = value</button>
+          <button class="btn" id="dc-del">del country[key]</button>
+        </div>
+        <div class="result-line" id="dc-out">…</div>
+        <div class="btn-row"><button class="btn small" id="dc-reset">Reset</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout econ"><strong>A dataset as a dictionary of lists</strong>
+<code>macro = {"year": [2022, 2023, 2024], "growth": [6.2, -0.2, 2.5], "inflation": [12.2, 29.2, 12.6]}</code><br>
+This is exactly the shape the <b>pandas</b> library turns into a table later in the course: each key is a column.</div>
+
+  <div data-py data-title="dictionaries.py"><textarea>
+macro = {
+    "year":      [2022, 2023, 2024],
+    "growth":    [6.2, -0.2, 2.5],
+    "inflation": [12.2, 29.2, 12.6],
+}
+
+print("Inflation in 2023:", macro["inflation"][1])
+avg = sum(macro["inflation"]) / len(macro["inflation"])
+print("Average inflation:", round(avg, 1))
+print("Columns:", list(macro.keys()))
+
+for key, values in macro.items():      # loops come next unit
+    print(key, "->", values)
+</textarea></div>
+</section>
+
+<!-- ======================= 9 CHOOSE ======================= -->
+<section class="lesson reveal" id="choose">
+  <div class="eyebrow">Section 9</div>
+  <h2>Which collection should I use?</h2>
+  <p class="lead">Default to a <b>list</b>. Use a <b>tuple</b> when values must not change, a <b>set</b> when only unique membership matters, and a <b>dictionary</b> when you look things up by name.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th>List</th><th>Tuple</th><th>Set</th><th>Dictionary</th></tr>
+    <tr><td>Looks like</td><td><code>[1, 2, 3]</code></td><td><code>(1, 2, 3)</code></td><td><code>{1, 2, 3}</code></td><td><code>{"a": 1}</code></td></tr>
+    <tr><td>Empty</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
+    <tr><td>Ordered</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes (insertion order)</td></tr>
+    <tr><td>Changeable</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Duplicates</td><td>Allowed</td><td>Allowed</td><td>No</td><td>Keys unique</td></tr>
+    <tr><td>Access</td><td><code>x[0]</code></td><td><code>x[0]</code></td><td><code>in</code> only</td><td><code>x["key"]</code></td></tr>
+    <tr><td>Economics use</td><td>Monthly CPI</td><td>(P, Q) equilibrium</td><td>Unique trading partners</td><td>Country profile</td></tr>
+  </table></div>
+  <div class="widget" id="w-scen">
+    <div class="widget-title"><span class="tag">Interactive</span> Pick the best collection</div>
+    <p class="widget-sub">Click your choice for each situation.</p>
+    <div id="scen-list"></div>
+  </div>
+</section>
+
+<!-- ======================= 10 LAB ======================= -->
+<section class="lesson reveal" id="lab">
+  <div class="eyebrow">Section 10</div>
+  <h2>Economics lab: putting it together</h2>
+  <p class="lead">Three small models that use only this unit's ideas. Move the controls, then run the Python version.</p>
+
+  <h3>Lab A · Price elasticity of demand (midpoint method)</h3>
+  <div class="widget" id="w-elastic">
+    <div class="lab">
+      <div>
+        <label class="slider">P₁ (Rs) <input type="range" id="el-p1" min="10" max="100" value="50"><output id="el-p1-o"></output></label>
+        <label class="slider">P₂ (Rs) <input type="range" id="el-p2" min="10" max="100" value="60"><output id="el-p2-o"></output></label>
+        <label class="slider">Q₁ (units) <input type="range" id="el-q1" min="100" max="2000" step="10" value="1200"><output id="el-q1-o"></output></label>
+        <label class="slider">Q₂ (units) <input type="range" id="el-q2" min="100" max="2000" step="10" value="900"><output id="el-q2-o"></output></label>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Elasticity</div><div class="n" id="el-e"></div></div>
+          <div class="kpi"><div class="l">Demand is</div><div class="n" id="el-type" style="font-size:1rem"></div></div>
+          <div class="kpi"><div class="l">Revenue change</div><div class="n" id="el-r"></div></div>
+        </div>
+        <div class="verdict info" id="el-msg"></div>
+      </div>
+      <svg class="chart" id="el-chart" viewBox="0 0 400 300" role="img" aria-label="Demand curve between two points"></svg>
+    </div>
+  </div>
+  <div data-py data-title="elasticity.py"><textarea>
+p1, q1 = 50.0, 1200
+p2, q2 = 60.0, 900
+
+pct_q = (q2 - q1) / ((q1 + q2) / 2)
+pct_p = (p2 - p1) / ((p1 + p2) / 2)
+elasticity = pct_q / pct_p
+
+print(f"Price elasticity of demand: {elasticity:.2f}")
+print("Elastic (|E| > 1):", abs(elasticity) > 1)
+print("Revenue before:", p1 * q1, " after:", p2 * q2)
+</textarea></div>
+
+  <h3>Lab B · A consumer price index from a basket (dictionaries)</h3>
+  <div class="widget" id="w-cpi">
+    <div class="lab">
+      <div class="tbl-wrap"><table class="tbl edit" id="cpi-table"></table></div>
+      <div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Basket 2023</div><div class="n" id="cpi-c1"></div></div>
+          <div class="kpi"><div class="l">Basket 2024</div><div class="n" id="cpi-c2"></div></div>
+          <div class="kpi"><div class="l">CPI 2024</div><div class="n" id="cpi-i"></div></div>
+          <div class="kpi"><div class="l">Inflation</div><div class="n" id="cpi-inf"></div></div>
+        </div>
+        <svg class="chart" id="cpi-chart" viewBox="0 0 400 200" role="img" aria-label="Contribution of each good to the basket cost"></svg>
+      </div>
+    </div>
+    <p class="widget-sub" style="margin-top:.6rem">Edit any quantity or price. CPI = cost of the same basket in 2024 ÷ cost in 2023 × 100 (a Laspeyres index).</p>
+  </div>
+  <div data-py data-title="cpi.py"><textarea>
+basket = {"wheat_flour": 20, "milk": 30, "sugar": 5, "cooking_oil": 4}       # monthly kg / litres
+prices_2023 = {"wheat_flour": 120, "milk": 180, "sugar": 140, "cooking_oil": 550}
+prices_2024 = {"wheat_flour": 135, "milk": 210, "sugar": 150, "cooking_oil": 520}
+
+# "for g in basket" repeats the sum for every good: loops come in the next unit
+cost_2023 = sum(basket[g] * prices_2023[g] for g in basket)
+cost_2024 = sum(basket[g] * prices_2024[g] for g in basket)
+
+cpi = cost_2024 / cost_2023 * 100
+print(f"Basket 2023: Rs {cost_2023:,}")
+print(f"Basket 2024: Rs {cost_2024:,}")
+print(f"CPI 2024 (2023 = 100): {cpi:.1f}")
+print(f"Inflation: {cpi - 100:.1f}%")
+</textarea></div>
+
+  <h3>Lab C · Household budget and Engel's law</h3>
+  <div class="widget" id="w-budget">
+    <div class="lab">
+      <div>
+        <label class="slider">Income (Rs) <input type="range" id="bd-inc" min="30000" max="300000" step="1000" value="85000"><output id="bd-inc-o"></output></label>
+        <div id="bd-sliders"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Savings</div><div class="n" id="bd-sav"></div></div>
+          <div class="kpi"><div class="l">Saving rate</div><div class="n" id="bd-rate"></div></div>
+          <div class="kpi"><div class="l">Food share</div><div class="n" id="bd-food"></div></div>
+        </div>
+        <div class="verdict info" id="bd-msg"></div>
+      </div>
+      <svg class="chart" id="bd-chart" viewBox="0 0 320 330" role="img" aria-label="Donut chart of spending shares"></svg>
+    </div>
+  </div>
+  <div data-py data-title="budget.py"><textarea>
+income = 85_000
+spending = {"Food": 32_000, "Rent": 25_000, "Transport": 8_000,
+            "Education": 6_000, "Utilities": 7_500}
+
+total_spent = sum(spending.values())
+savings = income - total_spent
+print(f"Total spending: Rs {total_spent:,}")
+print(f"Savings: Rs {savings:,}  ({savings / income:.1%} of income)")
+print(f"Food share of spending: {spending['Food'] / total_spent:.1%}")
+print("Largest expense:", max(spending, key=spending.get))
+</textarea></div>
+</section>
+
+<!-- ======================= 11 MISTAKES ======================= -->
+<section class="lesson reveal" id="mistakes">
+  <div class="eyebrow">Section 11</div>
+  <h2>Bug hunt: common mistakes</h2>
+  <p class="lead">Each card has a bug. Predict what goes wrong, then click the card to check. Read Python's error messages: the last line names the problem.</p>
+  <div class="bugs" id="bugs"></div>
+</section>
+
+<!-- ======================= 12 QUIZ ======================= -->
+<section class="lesson reveal" id="quiz">
+  <div class="eyebrow">Section 12</div>
+  <h2>Quiz and exercises</h2>
+  <p class="lead">Ten quick questions with instant feedback, then exercises to solve in real Python.</p>
+  <div id="quiz-list"></div>
+  <div class="score" id="quiz-score">Score: 0 / 10</div>
+
+  <h3>Exercises</h3>
+  <p><b>1. Profit.</b> Total cost is TC = 5000 + 20Q and price is Rs 45. For Q = 400 compute revenue, cost and profit, and print whether the firm is profitable.</p>
+  <div data-py data-title="exercise1.py"><textarea>
+q = 400
+price = 45
+# your code here: tr = ..., tc = ..., profit = ...
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">tr = price * q              # 18000
+tc = 5000 + 20 * q          # 13000
+profit = tr - tc            # 5000
+print(f"TR = {tr}, TC = {tc}, Profit = {profit}")
+print("Profitable:", profit > 0)</pre></details>
+
+  <p><b>2. Real GDP.</b> Ask the user for nominal GDP and the GDP deflator and print real GDP = nominal ÷ deflator × 100, to two decimals with commas.</p>
+  <div data-py data-title="exercise2.py" data-inputs="106045 | 245"><textarea>
+# use input() twice, convert with float()
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">nominal = float(input("Nominal GDP (Rs bn): "))
+deflator = float(input("GDP deflator: "))
+real = nominal / deflator * 100
+print(f"Real GDP: Rs {real:,.2f} bn")      # 43,283.67 with the sample inputs</pre></details>
+
+  <p><b>3. Inflation list.</b> For <code>cpi = [29.4, 28.3, 27.4, 31.4, 26.8, 24.0]</code> print the highest, lowest and average values, the last three months, and the sorted list.</p>
+  <div data-py data-title="exercise3.py"><textarea>
+cpi = [29.4, 28.3, 27.4, 31.4, 26.8, 24.0]
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">print(max(cpi), min(cpi))              # 31.4 24.0
+print(round(sum(cpi) / len(cpi), 2))   # 27.88
+print(cpi[-3:])                        # [31.4, 26.8, 24.0]
+print(sorted(cpi))</pre></details>
+
+  <p><b>4. Electives (sets).</b> Who takes both electives? Who takes only econometrics? How many different students are there?</p>
+  <div data-py data-title="exercise4.py"><textarea>
+econometrics = {"Ali", "Sara", "Hamza", "Ayesha"}
+development = {"Sara", "Bilal", "Ayesha", "Zain"}
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">print(econometrics &amp; development)        # {'Sara', 'Ayesha'}
+print(econometrics - development)        # {'Ali', 'Hamza'}
+print(len(econometrics | development))   # 6</pre></details>
+
+  <p><b>5. GDP per capita (dictionary).</b> Add a key <code>gdp_per_capita</code> (USD) computed from the other two values and print a one-line summary.</p>
+  <div data-py data-title="exercise5.py"><textarea>
+c = {"name": "Pakistan", "gdp_bn": 374.9, "population_mn": 241.5}
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">c["gdp_per_capita"] = c["gdp_bn"] * 1e9 / (c["population_mn"] * 1e6)
+print(f"{c['name']}: GDP per capita USD {c['gdp_per_capita']:,.0f}")   # 1,552</pre></details>
+
+  <div class="callout key"><strong>Mini project · Loan EMI calculator</strong>
+Ask for loan amount P, annual rate (%) and years. Monthly rate r = annual ÷ 12 ÷ 100, months n = years × 12.
+EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1). Print the EMI, total paid and total interest with commas and 2 decimals, and store the three results in a dictionary.
+Check: Rs 1,000,000 at 12% for 5 years → EMI ≈ Rs 22,244.45.</div>
+  <div data-py data-title="emi_project.py" data-inputs="1000000 | 12 | 5"><textarea>
+# Your mini project
+</textarea></div>
+</section>
+
+<div class="footer">Python for Economics · Unit 2.1 · Runs Python in your browser with <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>.</div>
+</main>
+</div>
+
+<script src="../assets/pyexpr.js"></script>
+<script src="../assets/pyrun.js"></script>
+<script src="../assets/unit21.js"></script>
+</body>
+</html>
