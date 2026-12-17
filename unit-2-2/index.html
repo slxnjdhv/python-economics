@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2.2 · Decisions &amp; Loops | Python for Economics</title>
+<meta name="description" content="Interactive lesson for BS Economics students: if, elif, else, Boolean conditions, for and while loops, range, break and continue, nested loops and list comprehensions, with economics models and live Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><span class="logo">py</span> Python for Economics</a>
+    <span class="spacer"></span>
+    <button class="btn small" id="projector" title="Bigger text for the classroom projector">Projector mode</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="layout">
+<nav class="sidenav" aria-label="Lesson sections">
+  <div class="navhead">Unit 2.2</div>
+  <ol id="toc">
+    <li><a href="#if">1 · if / else</a></li>
+    <li><a href="#elif">2 · elif chains</a></li>
+    <li><a href="#conditions">3 · Combining conditions</a></li>
+    <li><a href="#for">4 · for loops</a></li>
+    <li><a href="#range">5 · range() &amp; looping tools</a></li>
+    <li><a href="#while">6 · while loops</a></li>
+    <li><a href="#control">7 · break &amp; continue</a></li>
+    <li><a href="#nested">8 · Nested loops &amp; comprehensions</a></li>
+    <li><a href="#lab">9 · Economics lab</a></li>
+    <li><a href="#mistakes">10 · Bug hunt</a></li>
+    <li><a href="#quiz">11 · Quiz &amp; exercises</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<div class="hero">
+  <div class="eyebrow">Unit 2.2 · BS Economics</div>
+  <h1>Decisions &amp; Loops</h1>
+  <p>Programs that choose and repeat. Decide whether a market has a shortage, which tax slab applies, or whether a loan is approved. Then let Python do the repetitive work: add up a year of data, grow GDP until it doubles, and run a model period after period.</p>
+  <div class="chips"><span class="chip">if · elif · else</span><span class="chip">and · or · not</span><span class="chip">for · range()</span><span class="chip">while</span><span class="chip">break · continue</span><span class="chip">Comprehensions</span><span class="chip">Cobweb · Multiplier · Loans</span></div>
+  <div class="hero-code">if inflation &gt; target:
+    policy = "raise rates"
+for month in range(12):
+    total += sales[month]
+while gdp &lt; 2 * start:
+    years += 1
+high = [x for x in cpi if x &gt; 25]</div>
+</div>
+
+<div class="callout key reveal"><strong>How to use this page</strong>
+Orange <b>Interactive</b> boxes are animations: drag the sliders and press the buttons. In the code panels, the <b>highlighted line is the one Python is running</b> and faded lines are skipped. Dark boxes with <b>▶ Run</b> run <em>real Python</em>: change the code and run it again (Ctrl+Enter). Economic figures and tax rates are rounded illustrations for practice, not official statistics.</div>
+
+<!-- ======================= 1 IF / ELSE ======================= -->
+<section class="lesson reveal" id="if">
+  <div class="eyebrow">Section 1 · Decisions</div>
+  <h2>if / else: choosing what to run</h2>
+  <p class="lead">So far every line ran, top to bottom. An <b>if statement</b> runs a block of code <i>only when a condition is True</i>. The condition is any expression that gives a Boolean, such as <code>demand &gt; supply</code>.</p>
+<pre class="code">if demand &gt; supply:
+    print("Shortage: price will rise")      # runs only when the condition is True
+else:
+    print("No shortage")                     # runs only when it is False
+print("Done")                                # always runs: it is not indented</pre>
+  <ul>
+    <li>The line with <code>if</code> ends with a colon <code>:</code>.</li>
+    <li>The lines that belong to it are <b>indented</b> (4 spaces is the standard). Indentation is how Python knows where the block starts and ends; there are no brackets.</li>
+    <li><code>else</code> is optional. It catches every case where the condition was False.</li>
+  </ul>
+
+  <div class="widget" id="w-market">
+    <div class="widget-title"><span class="tag">Interactive</span> Is there a shortage? Watch the branch Python takes</div>
+    <p class="widget-sub">Demand Q<sub>d</sub> = 1000 − 8P and supply Q<sub>s</sub> = 100 + 10P. Drag the price. The code panel shows the condition's value and which branch runs.</p>
+    <label class="slider">Price P (Rs) <input type="range" id="mk-p" min="10" max="90" value="35"><output id="mk-p-o"></output></label>
+    <div class="two-col">
+      <div>
+        <div class="trace" id="mk-code"></div>
+        <div class="terminal" id="mk-out" style="min-height:3.2rem"></div>
+      </div>
+      <svg class="chart" id="mk-chart" viewBox="0 0 400 300" role="img" aria-label="Supply and demand with the chosen price"></svg>
+    </div>
+  </div>
+
+  <div class="callout warn"><strong>Indentation is part of the code</strong>
+Move a line left or right and you change what the program does. A missing indent after <code>if ...:</code> gives an <b>IndentationError</b>. Mixing tabs and spaces causes errors too: the code cells on this page insert 4 spaces when you press Tab.</div>
+
+  <div data-py data-title="if_else.py"><textarea>
+price = 35
+qd = 1000 - 8 * price
+qs = 100 + 10 * price
+
+if qd > qs:
+    gap = qd - qs
+    print(f"Shortage of {gap} units: price will rise")
+else:
+    print("No shortage")
+
+print("Quantity traded:", min(qd, qs))   # not indented: always runs
+</textarea></div>
+</section>
+
+<!-- ======================= 2 ELIF ======================= -->
+<section class="lesson reveal" id="elif">
+  <div class="eyebrow">Section 2 · Decisions</div>
+  <h2>elif chains: many possible outcomes</h2>
+  <p class="lead">When there are more than two cases, add <code>elif</code> ("else if") branches. Python tests the conditions <b>from the top</b> and runs <b>only the first branch whose condition is True</b>. It does not even look at the rest.</p>
+<pre class="code">if inflation &gt; 10:
+    stance = "tighten"
+elif inflation &gt; 5:          # only checked when inflation &lt;= 10
+    stance = "hold"
+else:                         # inflation &lt;= 5
+    stance = "ease"</pre>
+
+  <div class="widget" id="w-tax">
+    <div class="widget-title"><span class="tag">Interactive</span> Income tax slabs: follow the flowchart</div>
+    <p class="widget-sub">Drag the annual income. Python walks down the chain and stops at the first <b>True</b>. Then tick "wrong order" to see what happens when the conditions are in the wrong sequence. (Simplified slabs for practice, not the official schedule.)</p>
+    <label class="slider">Annual income (Rs) <input type="range" id="tx-inc" min="0" max="5000000" step="25000" value="1500000"><output id="tx-inc-o"></output></label>
+    <div class="btn-row">
+      <button class="btn primary" id="tx-play">▶ Trace step by step</button>
+      <label style="font-size:.9rem"><input type="checkbox" id="tx-wrong"> wrong order (test <code>income &gt; 600_000</code> first)</label>
+    </div>
+    <div class="trace" id="tx-code"></div>
+    <svg class="chart" id="tx-flow" viewBox="0 0 420 330" style="max-width:560px;margin:0 auto" role="img" aria-label="Flowchart of the tax conditions"></svg>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Tax</div><div class="n" id="tx-tax"></div></div>
+      <div class="kpi"><div class="l">Average rate</div><div class="n" id="tx-avg"></div></div>
+      <div class="kpi"><div class="l">Marginal rate</div><div class="n" id="tx-marg"></div></div>
+    </div>
+    <div id="tx-msg"></div>
+  </div>
+
+  <div class="callout warn"><strong>Order matters</strong>
+With <code>&gt;</code> tests, start from the <i>largest</i> threshold; with <code>&lt;=</code> tests, start from the <i>smallest</i>. Otherwise an early, broad condition catches cases meant for later branches, and Python gives a wrong answer <b>without any error</b>.</div>
+
+  <div class="callout econ"><strong>Average versus marginal tax rate</strong>
+The <b>marginal</b> rate is the rate on the next rupee earned (the slab you are in). The <b>average</b> rate is total tax ÷ income, and it is always lower under a slab system, because the lower slabs are taxed at lower rates.</div>
+
+  <div data-py data-title="tax_slabs.py" data-inputs="1500000"><textarea>
+income = float(input("Annual income (Rs): "))
+
+if income <= 600_000:
+    tax = 0
+elif income <= 1_200_000:
+    tax = (income - 600_000) * 0.05
+elif income <= 2_200_000:
+    tax = 30_000 + (income - 1_200_000) * 0.15
+elif income <= 3_200_000:
+    tax = 180_000 + (income - 2_200_000) * 0.25
+else:
+    tax = 430_000 + (income - 3_200_000) * 0.35
+
+print(f"Tax: Rs {tax:,.0f}")
+print(f"Average tax rate: {tax / income:.1%}")
+</textarea></div>
+</section>
+
+<!-- ======================= 3 CONDITIONS ======================= -->
+<section class="lesson reveal" id="conditions">
+  <div class="eyebrow">Section 3 · Decisions</div>
+  <h2>Combining conditions</h2>
+  <p class="lead">Real rules have several parts. Combine tests with <code>and</code>, <code>or</code> and <code>not</code> (Unit 2.1), put an <code>if</code> inside another <code>if</code>, or pick between two values in one line.</p>
+
+  <h3>Nested if versus and</h3>
+  <div class="two-col">
+<pre class="code"># nested: a second test inside the first
+if credit_score &gt;= 650:
+    if debt_ratio &lt; 0.4:
+        print("Approved")
+    else:
+        print("Debt too high")
+else:
+    print("Score too low")</pre>
+<pre class="code"># and: both tests on one line
+if credit_score &gt;= 650 and debt_ratio &lt; 0.4:
+    print("Approved")
+else:
+    print("Rejected")
+
+# a chained comparison
+if 2 &lt;= inflation &lt;= 7:
+    print("Inside the target band")</pre>
+  </div>
+  <p>The nested version can give a different <i>reason</i> for each rejection; the <code>and</code> version is shorter. <code>2 &lt;= inflation &lt;= 7</code> means <code>2 &lt;= inflation and inflation &lt;= 7</code>.</p>
+
+  <div class="widget" id="w-loan">
+    <div class="widget-title"><span class="tag">Interactive</span> A bank's loan decision</div>
+    <p class="widget-sub">Move the sliders. The code runs live: green lines ran, faded lines were skipped.</p>
+    <div class="two-col">
+      <div>
+        <label class="slider">Credit score <input type="range" id="ln-score" min="300" max="850" step="5" value="690"><output id="ln-score-o"></output></label>
+        <label class="slider">Monthly income (Rs) <input type="range" id="ln-inc" min="20000" max="400000" step="5000" value="120000"><output id="ln-inc-o"></output></label>
+        <label class="slider">Monthly debt payments (Rs) <input type="range" id="ln-debt" min="0" max="200000" step="2500" value="40000"><output id="ln-debt-o"></output></label>
+        <div id="ln-msg"></div>
+      </div>
+      <div class="trace" id="ln-code"></div>
+    </div>
+  </div>
+
+  <h3>Conditional expression: a value chosen by a condition</h3>
+<pre class="code">phase = "expansion" if growth &gt; 0 else "contraction"
+# same as:
+if growth &gt; 0:
+    phase = "expansion"
+else:
+    phase = "contraction"</pre>
+
+  <h3>Truthy and falsy values</h3>
+  <p>An <code>if</code> does not need a comparison. Python treats some values as False: <code>0</code>, <code>0.0</code>, <code>""</code> (empty text), empty collections <code>[]</code> <code>()</code> <code>{}</code> <code>set()</code>, and <code>None</code>. Everything else counts as True. So <code>if prices:</code> means "if the list is not empty".</p>
+  <div class="widget" id="w-truthy">
+    <div class="widget-title"><span class="tag">Interactive</span> Truthy or falsy?</div>
+    <p class="widget-sub">Would <code>if value:</code> run its block? Click a bin. Text that <i>looks</i> like zero or False is still non-empty text.</p>
+    <div class="sorter-value" id="tf-val">0</div>
+    <div class="bins" id="tf-bins" style="grid-template-columns:repeat(2,1fr)"></div>
+    <div id="tf-msg"></div>
+    <div class="btn-row"><span id="tf-score" class="mono"></span><button class="btn small" id="tf-restart">Restart game</button></div>
+  </div>
+
+  <div data-py data-title="loan_rules.py"><textarea>
+credit_score = 690
+income = 120_000
+debt = 40_000
+debt_ratio = debt / income
+
+if credit_score >= 650 and debt_ratio < 0.4:
+    decision = "Approved"
+elif credit_score >= 600 or income > 300_000:
+    decision = "Refer to a manager"
+else:
+    decision = "Rejected"
+
+risk = "low" if debt_ratio < 0.2 else "moderate"
+print(f"Debt ratio {debt_ratio:.0%} -> {decision} (risk: {risk})")
+
+missing = []
+if not missing:                     # an empty list is falsy
+    print("No missing documents")
+</textarea></div>
+</section>
+
+<!-- ======================= 4 FOR ======================= -->
+<section class="lesson reveal" id="for">
+  <div class="eyebrow">Section 4 · Loops</div>
+  <h2>for loops: do it for every item</h2>
+  <p class="lead">A <b>for loop</b> repeats a block once for each item of a collection. Each time round, the <b>loop variable</b> holds the next item. Twelve months of data, two hundred countries, a thousand households: the code is the same length.</p>
+<pre class="code">inflation = [29.4, 28.3, 27.4, 31.4, 26.8, 24.0]
+for rate in inflation:          # rate = 29.4, then 28.3, then 27.4 ...
+    print(rate, "%")
+print("Finished")               # after the loop: runs once</pre>
+
+  <p>Most loops you will write follow one of four <b>patterns</b>. Each starts with a variable set <i>before</i> the loop, which the loop updates.</p>
+  <div class="widget" id="w-loop">
+    <div class="widget-title"><span class="tag">Interactive</span> Loop stepper: four patterns</div>
+    <p class="widget-sub">Pick a pattern, then press <b>Step</b> to run one line at a time (or <b>Play</b>). Watch the current item light up in the chart and the variables change.</p>
+    <div class="btn-row" id="lp-modes"></div>
+    <div id="lp-stepper"></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Pattern</th><th>Before the loop</th><th>Inside the loop</th><th>Economics use</th></tr>
+    <tr><td>Total</td><td><code>total = 0</code></td><td><code>total += x</code></td><td>Annual sales, total tax revenue</td></tr>
+    <tr><td>Count</td><td><code>count = 0</code></td><td><code>if test: count += 1</code></td><td>Months with double-digit inflation</td></tr>
+    <tr><td>Maximum</td><td><code>best = data[0]</code></td><td><code>if x &gt; best: best = x</code></td><td>Peak price, highest-growth year</td></tr>
+    <tr><td>Filter</td><td><code>keep = []</code></td><td><code>if test: keep.append(x)</code></td><td>Countries above a threshold</td></tr>
+  </table></div>
+  <p>Python has shortcuts for some of these (<code>sum()</code>, <code>max()</code>), but the patterns work for anything: a total of only the positive values, the year with the highest growth, and so on.</p>
+
+  <div data-py data-title="for_patterns.py"><textarea>
+sales = [420, 380, 510, 470, 610, 590, 640, 700, 520, 480, 450, 690]   # thousand Rs per month
+
+total = 0
+good_months = 0
+for s in sales:
+    total += s
+    if s > 500:
+        good_months += 1
+
+average = total / len(sales)
+print("Annual sales:", total)
+print("Average per month:", round(average, 1))
+print("Months above 500:", good_months)
+</textarea></div>
+</section>
+
+<!-- ======================= 5 RANGE ======================= -->
+<section class="lesson reveal" id="range">
+  <div class="eyebrow">Section 5 · Loops</div>
+  <h2>range() and other looping tools</h2>
+  <p class="lead"><code>range()</code> produces a sequence of whole numbers to loop over: years, periods, positions. It <b>stops before the stop value</b>.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Call</th><th>Gives</th></tr>
+    <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr>
+    <tr><td><code>range(2020, 2025)</code></td><td>2020, 2021, 2022, 2023, 2024</td></tr>
+    <tr><td><code>range(0, 50, 10)</code></td><td>0, 10, 20, 30, 40</td></tr>
+    <tr><td><code>range(10, 0, -2)</code></td><td>10, 8, 6, 4, 2</td></tr>
+  </table></div>
+
+  <div class="widget" id="w-range">
+    <div class="widget-title"><span class="tag">Interactive</span> range() on a number line</div>
+    <p class="widget-sub">Set start, stop and step, or pick a preset. The filled dots are the values the loop visits; the hollow dot is <code>stop</code>, which is never included.</p>
+    <div class="btn-row">
+      <span class="mono">range(</span><input class="input mono" id="rg-start" value="2020" style="width:5rem"><span class="mono">,</span>
+      <input class="input mono" id="rg-stop" value="2025" style="width:5rem"><span class="mono">,</span>
+      <input class="input mono" id="rg-step" value="" placeholder="step" style="width:4rem"><span class="mono">)</span>
+    </div>
+    <div class="btn-row" id="rg-presets"></div>
+    <svg class="chart" id="rg-line" viewBox="0 0 760 120" role="img" aria-label="Number line showing the values of range"></svg>
+    <div class="result-line" id="rg-out"></div>
+  </div>
+
+  <h3>Looping over strings, dictionaries, and two lists at once</h3>
+<pre class="code">for letter in "PKR":                     # a string, letter by letter
+    print(letter)
+
+gdp = {"Pakistan": 374.9, "India": 3889.0, "Bangladesh": 450.1}
+for country, value in gdp.items():       # key and value together
+    print(country, value)
+
+for i, rate in enumerate([29.4, 28.3, 27.4]):   # position and item
+    print("Month", i + 1, rate)
+
+years = [2022, 2023, 2024]
+growth = [6.2, -0.2, 2.5]
+for y, g in zip(years, growth):          # pair items from two lists
+    print(y, g)</pre>
+  <div class="callout key"><strong>Prefer looping over the items</strong>
+Write <code>for x in data:</code> rather than <code>for i in range(len(data)):</code>. Use <code>enumerate()</code> when you also need the position, and <code>zip()</code> to walk through two lists side by side.</div>
+
+  <div data-py data-title="range_tools.py"><textarea>
+# A savings plan: Rs 10,000 at 12% a year, compounded yearly
+balance = 10_000
+for year in range(1, 6):
+    balance = balance * 1.12
+    print(f"Year {year}: Rs {balance:,.0f}")
+
+# GDP growth for each year from two lists
+years = [2021, 2022, 2023, 2024]
+gdp = [348.3, 374.7, 340.6, 374.9]
+for i in range(1, len(gdp)):
+    g = (gdp[i] - gdp[i - 1]) / gdp[i - 1] * 100
+    print(years[i], f"{g:+.1f}%")
+</textarea></div>
+</section>
+
+<!-- ======================= 6 WHILE ======================= -->
+<section class="lesson reveal" id="while">
+  <div class="eyebrow">Section 6 · Loops</div>
+  <h2>while loops: repeat until something happens</h2>
+  <p class="lead">Use <code>for</code> when you know <i>what</i> to loop over. Use <code>while</code> when you only know <i>when to stop</i>: "keep going while the debt is above zero", "until GDP has doubled". The condition is checked <b>before every round</b>.</p>
+<pre class="code">gdp = 100
+years = 0
+while gdp &lt; 200:            # checked before each round
+    gdp = gdp * 1.05
+    years += 1               # something must change, or the loop never ends
+print(years)                 # 15</pre>
+
+  <div class="widget" id="w-while">
+    <div class="widget-title"><span class="tag">Interactive</span> How many years until GDP doubles?</div>
+    <p class="widget-sub">Pick a growth rate and press <b>Run loop</b>. Each round adds a year. Compare the answer with the <b>rule of 70</b> (years ≈ 70 ÷ growth rate). Set growth to 0 to see an infinite loop.</p>
+    <div class="lab">
+      <div>
+        <label class="slider">Growth rate (%) <input type="range" id="wh-g" min="0" max="10" step="0.5" value="5"><output id="wh-g-o"></output></label>
+        <label class="slider">Target <select class="input mono" id="wh-t"><option value="2" selected>double (2×)</option><option value="3">triple (3×)</option><option value="4">4×</option></select><span></span></label>
+        <div class="btn-row"><button class="btn primary" id="wh-run">▶ Run loop</button><button class="btn" id="wh-fast">Skip to the end</button></div>
+        <div class="trace" id="wh-code"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Rounds (years)</div><div class="n" id="wh-years">0</div></div>
+          <div class="kpi"><div class="l">gdp</div><div class="n" id="wh-gdp">100.0</div></div>
+          <div class="kpi"><div class="l">Rule of 70</div><div class="n" id="wh-rule">–</div></div>
+        </div>
+      </div>
+      <svg class="chart" id="wh-chart" viewBox="0 0 400 300" role="img" aria-label="GDP growing year by year"></svg>
+    </div>
+    <div id="wh-msg"></div>
+  </div>
+
+  <div class="callout warn"><strong>Infinite loops</strong>
+If nothing inside the loop moves the condition towards False, the loop never ends and the program hangs. Common causes: forgetting <code>years += 1</code>, or a growth rate of 0. To stop a stuck program press <b>Ctrl+C</b> in a terminal, or restart the kernel in Jupyter.</div>
+
+  <div data-py data-title="while_savings.py" data-inputs="500000 | 25000"><textarea>
+target = float(input("Savings target (Rs): "))
+deposit = float(input("Monthly deposit (Rs): "))
+monthly_return = 0.01            # 1% a month
+
+balance = 0
+months = 0
+while balance < target:
+    balance = balance * (1 + monthly_return) + deposit
+    months += 1
+
+print(f"Target reached after {months} months ({months / 12:.1f} years)")
+print(f"Balance: Rs {balance:,.0f}")
+</textarea></div>
+</section>
+
+<!-- ======================= 7 BREAK / CONTINUE ======================= -->
+<section class="lesson reveal" id="control">
+  <div class="eyebrow">Section 7 · Loops</div>
+  <h2>break and continue: changing a loop's course</h2>
+  <p class="lead"><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of the current round and moves to the next item. Both are normally inside an <code>if</code>.</p>
+  <div class="two-col">
+<pre class="code"># continue: skip missing data
+total = 0
+for x in data:
+    if x is None:
+        continue        # jump to the next x
+    total += x</pre>
+<pre class="code"># break: stop at the first match
+for month, x in zip(months, data):
+    if x is not None and x &lt; 25:
+        print("First month below 25%:", month)
+        break           # leave the loop now</pre>
+  </div>
+
+  <div class="widget" id="w-control">
+    <div class="widget-title"><span class="tag">Interactive</span> Monthly tax revenue with a missing value</div>
+    <p class="widget-sub">One month's figure is missing (<code>None</code>). Pick a version of the program and step through it (or press Play). Watch which months are processed, skipped, or never reached.</p>
+    <div class="btn-row" id="ct-modes"></div>
+    <div id="ct-stepper"></div>
+  </div>
+
+  <div class="callout key"><strong>for … else</strong>
+A loop can have an <code>else</code> block. It runs only if the loop finished <i>without</i> hitting <code>break</code>: handy for "searched everything, found nothing". <code>pass</code> is a placeholder that does nothing, for a block you will fill in later.</div>
+
+  <div data-py data-title="break_continue.py"><textarea>
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+inflation = [29.4, 28.3, None, 31.4, 26.8, 24.0]
+
+total, n = 0, 0
+for x in inflation:
+    if x is None:
+        continue
+    total += x
+    n += 1
+print(f"Average of {n} reported months: {total / n:.2f}%")
+
+for month, x in zip(months, inflation):
+    if x is not None and x < 20:
+        print("First month below 20%:", month)
+        break
+else:
+    print("No month was below 20%")
+</textarea></div>
+</section>
+
+<!-- ======================= 8 NESTED ======================= -->
+<section class="lesson reveal" id="nested">
+  <div class="eyebrow">Section 8 · Loops</div>
+  <h2>Nested loops and list comprehensions</h2>
+  <p class="lead">A loop inside a loop runs the <b>inner loop completely for each round of the outer loop</b>. That is how you fill a table: rows on the outside, columns on the inside.</p>
+
+  <div class="widget" id="w-nested">
+    <div class="widget-title"><span class="tag">Interactive</span> Building a compound-interest table</div>
+    <p class="widget-sub">What does Rs 1,000 grow to at each interest rate after each number of years? Press <b>Play</b>: the outer loop picks a rate (row), the inner loop fills every year (column) before moving on.</p>
+    <div class="trace" id="ns-code"></div>
+    <div class="btn-row"><button class="btn primary" id="ns-play">▶ Play</button><button class="btn" id="ns-step">Step</button><button class="btn" id="ns-reset">Reset</button><span class="mono" id="ns-count" style="font-size:.85rem;color:var(--muted)"></span></div>
+    <div class="tbl-wrap"><table class="tbl heat" id="ns-table"></table></div>
+  </div>
+
+  <h3>List comprehensions: the filter pattern in one line</h3>
+  <p>Building a new list from an old one is so common that Python has a short form for it.</p>
+  <div class="two-col">
+<pre class="code"># the loop way
+real = []
+for x in nominal:
+    real.append(x / 1.12)
+
+high = []
+for x in cpi:
+    if x &gt; 25:
+        high.append(x)</pre>
+<pre class="code"># the comprehension way
+real = [x / 1.12 for x in nominal]
+
+
+high = [x for x in cpi if x &gt; 25]
+
+
+
+# [expression  for item in data  if condition]</pre>
+  </div>
+  <div class="widget" id="w-comp">
+    <div class="widget-title"><span class="tag">Interactive</span> Comprehension builder</div>
+    <p class="widget-sub">Choose what to do to each item and which items to keep. The comprehension and its result update live.</p>
+    <div class="btn-row"><span style="font-size:.9rem">Expression:</span><span id="cp-expr"></span></div>
+    <div class="btn-row"><span style="font-size:.9rem">Keep:</span><span id="cp-cond"></span></div>
+    <div class="result-line" id="cp-code"></div>
+    <div class="chipflow" id="cp-flow"></div>
+  </div>
+
+  <div data-py data-title="nested_and_comprehensions.py"><textarea>
+rates = [0.05, 0.10, 0.15]
+for r in rates:                      # outer loop: one row per rate
+    row = []
+    for t in range(1, 6):            # inner loop: five years
+        row.append(round(1000 * (1 + r) ** t))
+    print(f"{r:.0%}", row)
+
+cpi = [29.4, 28.3, 27.4, 31.4, 26.8, 24.0]
+high = [x for x in cpi if x > 28]
+deflated = [round(100 / (1 + x / 100), 1) for x in cpi]
+print("High months:", high)
+print("Value of Rs 100 after a year at each rate:", deflated)
+
+squares = {year: (year - 2020) ** 2 for year in range(2021, 2025)}   # dict comprehension
+print(squares)
+</textarea></div>
+</section>
+
+<!-- ======================= 9 LAB ======================= -->
+<section class="lesson reveal" id="lab">
+  <div class="eyebrow">Section 9</div>
+  <h2>Economics lab: models that run in loops</h2>
+  <p class="lead">Many economic models are <b>dynamic</b>: today depends on yesterday. A loop runs such a model one period at a time. Move the controls, then run the Python version.</p>
+
+  <h3>Lab A · The cobweb model (for loop)</h3>
+  <p>Farmers decide how much to plant using <i>last season's</i> price: Q<sub>s,t</sub> = c + d·P<sub>t−1</sub>. The price then adjusts so that demand Q<sub>d</sub> = a − b·P<sub>t</sub> buys the whole crop. Does the price settle down, cycle for ever, or explode?</p>
+  <div class="widget" id="w-cobweb">
+    <div class="lab">
+      <div>
+        <label class="slider">Demand slope b <input type="range" id="cw-b" min="0.5" max="2" step="0.05" value="1"><output id="cw-b-o"></output></label>
+        <label class="slider">Supply slope d <input type="range" id="cw-d" min="0.5" max="2" step="0.05" value="0.8"><output id="cw-d-o"></output></label>
+        <label class="slider">Starting price P₀ <input type="range" id="cw-p0" min="10" max="90" value="80"><output id="cw-p0-o"></output></label>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Equilibrium P*</div><div class="n" id="cw-ps"></div></div>
+          <div class="kpi"><div class="l">d ÷ b</div><div class="n" id="cw-ratio"></div></div>
+        </div>
+        <div id="cw-msg"></div>
+        <svg class="chart" id="cw-ts" viewBox="0 0 400 170" role="img" aria-label="Price in each period"></svg>
+      </div>
+      <svg class="chart" id="cw-chart" viewBox="0 0 400 360" role="img" aria-label="Cobweb diagram"></svg>
+    </div>
+  </div>
+  <div data-py data-title="cobweb.py"><textarea>
+a, b = 100, 1.0      # demand:  Qd = a - b * P
+c, d = 10, 0.8       # supply:  Qs = c + d * P(last period)
+price = 80.0         # starting price
+
+for t in range(1, 11):
+    quantity = c + d * price            # planted using last price
+    price = (a - quantity) / b          # price that clears the market
+    if price < 0:
+        print("Price would turn negative: the model breaks down")
+        break
+    print(f"Period {t:2}: Q = {quantity:6.2f}   P = {price:6.2f}")
+
+p_star = (a - c) / (b + d)
+print(f"Equilibrium price: {p_star:.2f}")
+print("Converges" if d < b else "Does not converge")
+</textarea></div>
+
+  <h3>Lab B · The Keynesian spending multiplier (while loop)</h3>
+  <p>The government spends Rs 100 bn. Whoever receives it spends a fraction (the <b>marginal propensity to consume</b>, MPC) and saves the rest; the next person does the same, round after round. The loop runs <b>while</b> the new spending is still noticeable.</p>
+  <div class="widget" id="w-mult">
+    <div class="lab">
+      <div>
+        <label class="slider">MPC <input type="range" id="mu-mpc" min="0.5" max="0.95" step="0.01" value="0.8"><output id="mu-mpc-o"></output></label>
+        <label class="slider">Stop below (Rs bn) <input type="range" id="mu-tol" min="0.1" max="5" step="0.1" value="1"><output id="mu-tol-o"></output></label>
+        <div class="btn-row"><button class="btn primary" id="mu-run">▶ Run rounds</button></div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Rounds</div><div class="n" id="mu-rounds"></div></div>
+          <div class="kpi"><div class="l">Total (loop)</div><div class="n" id="mu-total"></div></div>
+          <div class="kpi"><div class="l">Formula 100 ÷ (1 − MPC)</div><div class="n" id="mu-formula"></div></div>
+        </div>
+        <div id="mu-msg"></div>
+      </div>
+      <svg class="chart" id="mu-chart" viewBox="0 0 400 300" role="img" aria-label="Spending in each round and the running total"></svg>
+    </div>
+  </div>
+  <div data-py data-title="multiplier.py"><textarea>
+injection = 100.0        # Rs bn of new government spending
+mpc = 0.8
+
+spending = injection
+total = 0
+rounds = 0
+while spending >= 1:     # stop when a round adds less than Rs 1 bn
+    total += spending
+    rounds += 1
+    spending = spending * mpc
+
+print(f"After {rounds} rounds, total spending = Rs {total:.1f} bn")
+print(f"Multiplier from the loop: {total / injection:.2f}")
+print(f"Formula 1 / (1 - MPC):    {1 / (1 - mpc):.2f}")
+</textarea></div>
+
+  <h3>Lab C · A loan repayment schedule (while loop with a table)</h3>
+  <p>The EMI from Unit 2.1's mini project, now month by month: each payment first covers the interest on the remaining balance, and the rest pays down the loan.</p>
+  <div class="widget" id="w-loanlab">
+    <div class="lab">
+      <div>
+        <label class="slider">Loan (Rs) <input type="range" id="am-p" min="200000" max="5000000" step="50000" value="1000000"><output id="am-p-o"></output></label>
+        <label class="slider">Annual rate (%) <input type="range" id="am-r" min="1" max="30" step="0.5" value="12"><output id="am-r-o"></output></label>
+        <label class="slider">Years <input type="range" id="am-y" min="1" max="20" value="5"><output id="am-y-o"></output></label>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Monthly EMI</div><div class="n" id="am-emi"></div></div>
+          <div class="kpi"><div class="l">Total interest</div><div class="n" id="am-int"></div></div>
+          <div class="kpi"><div class="l">Interest share</div><div class="n" id="am-share"></div></div>
+        </div>
+        <div class="verdict info" id="am-msg"></div>
+      </div>
+      <svg class="chart" id="am-chart" viewBox="0 0 400 300" role="img" aria-label="Interest and principal paid each year"></svg>
+    </div>
+  </div>
+  <div data-py data-title="amortisation.py"><textarea>
+loan = 1_000_000
+annual_rate = 12
+years = 5
+
+r = annual_rate / 12 / 100
+n = years * 12
+emi = loan * r * (1 + r) ** n / ((1 + r) ** n - 1)
+
+balance = loan
+month = 0
+print("Month   Interest   Principal     Balance")
+while balance > 0.01:
+    month += 1
+    interest = balance * r
+    principal = emi - interest
+    balance -= principal
+    if month <= 3 or month % 12 == 0:           # print a few rows only
+        print(f"{month:5} {interest:10,.0f} {principal:11,.0f} {max(balance, 0):11,.0f}")
+
+print(f"EMI Rs {emi:,.2f} for {month} months")
+</textarea></div>
+</section>
+
+<!-- ======================= 10 MISTAKES ======================= -->
+<section class="lesson reveal" id="mistakes">
+  <div class="eyebrow">Section 10</div>
+  <h2>Bug hunt: common mistakes</h2>
+  <p class="lead">Each card has a bug. Some raise an error; the dangerous ones run and quietly give a wrong answer. Predict what goes wrong, then click the card to check.</p>
+  <div class="bugs" id="bugs"></div>
+</section>
+
+<!-- ======================= 11 QUIZ ======================= -->
+<section class="lesson reveal" id="quiz">
+  <div class="eyebrow">Section 11</div>
+  <h2>Quiz and exercises</h2>
+  <p class="lead">Ten quick questions with instant feedback, then exercises to solve in real Python.</p>
+  <div id="quiz-list"></div>
+  <div class="score" id="quiz-score">Score: 0 / 10</div>
+
+  <h3>Exercises</h3>
+  <p><b>1. Income groups.</b> The World Bank groups countries by GNI per capita (USD, approximate thresholds): low income up to 1,145; lower-middle up to 4,515; upper-middle up to 14,005; high income above that. Write an <code>if/elif/else</code> that prints the group for <code>gni</code>.</p>
+  <div data-py data-title="exercise1.py"><textarea>
+gni = 1580
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">if gni &lt;= 1145:
+    group = "Low income"
+elif gni &lt;= 4515:
+    group = "Lower-middle income"
+elif gni &lt;= 14005:
+    group = "Upper-middle income"
+else:
+    group = "High income"
+print(group)          # Lower-middle income</pre></details>
+
+  <p><b>2. Above-average months.</b> Using a loop (not <code>sum()</code>), find the average of <code>sales</code>, then print each month whose sales were above that average.</p>
+  <div data-py data-title="exercise2.py"><textarea>
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+sales = [420, 380, 510, 470, 610, 590]
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">total = 0
+for s in sales:
+    total += s
+average = total / len(sales)               # 496.67
+for m, s in zip(months, sales):
+    if s &gt; average:
+        print(m, s)                        # Mar 510, May 610, Jun 590</pre></details>
+
+  <p><b>3. Inflation and purchasing power.</b> With 12% inflation a year, print what Rs 1,000 will buy (in today's rupees) at the end of each year from 1 to 10, using <code>range()</code>.</p>
+  <div data-py data-title="exercise3.py"><textarea>
+inflation = 0.12
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">for year in range(1, 11):
+    value = 1000 / (1 + inflation) ** year
+    print(f"Year {year:2}: Rs {value:,.0f}")   # year 10: Rs 322</pre></details>
+
+  <p><b>4. Population threshold.</b> A city has 2.0 million people growing at 3.5% a year. Use a <code>while</code> loop to find the first year in which it passes 3 million, starting from 2024.</p>
+  <div data-py data-title="exercise4.py"><textarea>
+population = 2.0      # million
+year = 2024
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">while population &lt;= 3.0:
+    population *= 1.035
+    year += 1
+print(year, round(population, 2))        # 2036 3.02</pre></details>
+
+  <p><b>5. First recession year.</b> Loop over the dictionary in order. Skip years with missing data (<code>None</code>) using <code>continue</code>, and stop at the first year with negative growth using <code>break</code>.</p>
+  <div data-py data-title="exercise5.py"><textarea>
+growth = {2018: 6.1, 2019: 3.1, 2020: None, 2021: 5.8, 2022: 6.2, 2023: -0.2, 2024: 2.5}
+# your code here
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">for year, g in growth.items():
+    if g is None:
+        continue
+    if g &lt; 0:
+        print("First contraction:", year, g)     # 2023 -0.2
+        break</pre></details>
+
+  <div class="callout key"><strong>Mini project · Payroll tax report</strong>
+For every employee in the dictionary, compute annual income tax with the slabs from Section 2 (an <code>if/elif/else</code> inside a <code>for</code> loop). Print one aligned line per employee with salary, tax and average rate, then the total tax collected and the name of the employee who pays the most.
+Check: total tax for the sample data = Rs 1,092,500, and Zain pays the most.</div>
+  <div data-py data-title="payroll_project.py"><textarea>
+salaries = {"Ayesha": 950_000, "Bilal": 1_800_000, "Sara": 2_600_000,
+            "Hamza": 480_000, "Zain": 3_900_000}
+# Your mini project
+</textarea></div>
+  <details class="sol"><summary>Show solution</summary>
+<pre class="code">total_tax = 0
+top_name, top_tax = "", -1
+for name, income in salaries.items():
+    if income &lt;= 600_000:
+        tax = 0
+    elif income &lt;= 1_200_000:
+        tax = (income - 600_000) * 0.05
+    elif income &lt;= 2_200_000:
+        tax = 30_000 + (income - 1_200_000) * 0.15
+    elif income &lt;= 3_200_000:
+        tax = 180_000 + (income - 2_200_000) * 0.25
+    else:
+        tax = 430_000 + (income - 3_200_000) * 0.35
+    total_tax += tax
+    if tax &gt; top_tax:
+        top_name, top_tax = name, tax
+    print(f"{name:8} {income:>11,} {tax:>9,.0f} {tax / income:6.1%}")
+print(f"Total tax: Rs {total_tax:,.0f}   Highest: {top_name}")</pre></details>
+</section>
+
+<div class="footer">Python for Economics · Unit 2.2 · Runs Python in your browser with <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>. <a href="../unit-2-1/">← Unit 2.1</a></div>
+</main>
+</div>
+
+<script src="../assets/pyexpr.js"></script>
+<script src="../assets/pyrun.js"></script>
+<script src="../assets/unit22.js"></script>
+</body>
+</html>

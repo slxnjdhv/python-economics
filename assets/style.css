@@ -280,6 +280,47 @@ details.sol summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .unit-card.soon { opacity: .55; pointer-events: none; }
 .footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 2rem 0; }
 
+/* ---------- Unit 2.2: code trace, steppers, tiles ---------- */
+/* show <=, >=, != exactly as students must type them (no font ligatures) */
+code, kbd, pre, textarea, .mono, .trace, .terminal, .codeline-log, .hero-code, svg text { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+.t-list { background: #0e7490; } .t-tuple { background: #9d174d; } .t-dict { background: #854d0e; }
+.trace { font-family: var(--mono); font-size: .84rem; background: var(--code-bg); color: var(--code-ink); border-radius: 12px; padding: .55rem 0; margin: .5rem 0; overflow-x: auto; }
+.trace .ln { display: flex; align-items: center; gap: .8rem; padding: .07rem .9rem; border-left: 3px solid transparent; min-height: 1.55em; transition: background .25s, opacity .25s, border-color .25s; }
+.trace .ln .src { flex: 1; white-space: pre; }
+.trace .ln .note { font-size: .74rem; color: #ffcf7a; white-space: nowrap; }
+.trace .ln.run { background: rgba(74, 222, 128, .13); border-left-color: #4ade80; }
+.trace .ln.cur { background: rgba(255, 207, 122, .2); border-left-color: #ffcf7a; }
+.trace .ln.skip { opacity: .32; }
+.trace .ln.err { background: rgba(248, 113, 113, .2); border-left-color: #f87171; }
+.stepper .memory { min-height: 92px; padding: 1rem .7rem .7rem; gap: .9rem .7rem; }
+.stepper .mbox { min-width: 84px; }
+.stepper .mbox .val { font-size: .9rem; padding-top: .9rem; }
+.stepper .story-note { min-height: 4.2rem; }
+.terminal.small { min-height: 2.6rem; font-size: .82rem; padding: .5rem .8rem; margin-top: .6rem; }
+.btn.mode.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; margin: .2rem 0 .6rem; }
+.tile { border: 2px solid var(--line); border-radius: 12px; background: #fff; padding: .45rem .2rem; text-align: center; transition: all .3s; }
+.tile .m { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tile .v { font-family: var(--mono); font-size: 1rem; font-weight: 700; }
+.tile .s { font-size: .68rem; min-height: 1.1em; color: var(--muted); }
+.tile.cur { border-color: var(--warm); box-shadow: 0 0 0 4px rgba(194, 65, 12, .15); transform: translateY(-3px); }
+.tile.done { border-color: var(--good); background: var(--good-soft); }
+.tile.skip { border-style: dashed; opacity: .65; }
+.tile.skip .v { text-decoration: line-through; }
+.tile.err { border-color: var(--bad); background: var(--bad-soft); }
+.tile.hit { border-color: var(--accent); background: var(--accent-soft); }
+.tile.never { opacity: .28; }
+table.heat td, table.heat th { text-align: center; font-family: var(--mono); font-size: .85rem; }
+table.heat td.cell { transition: background .35s; min-width: 3.4rem; }
+table.heat td.cell.now { outline: 3px solid var(--warm); outline-offset: -3px; }
+table.heat tr.rowon th { color: var(--warm); }
+.chipflow { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: .5rem; margin-top: .5rem; }
+.flow { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: .35rem; text-align: center; font-family: var(--mono); font-size: .85rem; transition: opacity .3s; animation: pop .35s; }
+.flow .to { color: var(--accent); font-weight: 700; }
+.flow.drop { opacity: .45; }
+.flow.drop .from { text-decoration: line-through; color: var(--bad); }
+.rg-dot { animation: pop .35s both; transform-box: fill-box; transform-origin: center; }
+
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; }
   .sidenav { display: none; }

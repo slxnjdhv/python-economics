@@ -5,6 +5,7 @@ Interactive teaching pages for BS Economics students learning Python. Each lesso
 | Unit | Topic |
 | --- | --- |
 | [2.1](unit-2-1/) | Variables, data types, operators, input/output, lists, tuples, sets, dictionaries |
+| [2.2](unit-2-2/) | if/elif/else, conditions, for and while loops, range, break/continue, nested loops, comprehensions |
 
 ## Files
 
@@ -14,6 +15,8 @@ Interactive teaching pages for BS Economics students learning Python. Each lesso
 - `assets/pyexpr.js`: small Python expression engine used by the instant animations
 - `assets/pyrun.js`: editable code cells that run real Python (Pyodide, loaded on first Run)
 - `assets/unit21.js`: Unit 2.1 widgets
+- `unit-2-2/index.html`: Unit 2.2 lesson
+- `assets/unit22.js`: Unit 2.2 widgets
 
 No build step: open `index.html` or serve the folder with `python -m http.server`.
 
